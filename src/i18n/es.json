@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "title": "Daniel Andrés Rodríguez — Desarrollador de Software · Arquitectura · IA",
+    "description": "Desarrollador de software con enfoque en arquitectura. La IA ejecuta; el criterio dirige."
+  },
+  "role": "Desarrollo de software · Arquitectura · IA dirigida por criterio",
+  "pitch": "La IA ejecuta; el criterio dirige. Diseño sistemas pensados para escalar, mantenerse y evolucionar — no solo para salir del paso.",
+  "nav": {
+    "about": "Sobre mí",
+    "experience": "Trayectoria",
+    "work": "Trabajo",
+    "stack": "Stack",
+    "now": "Ahora"
+  },
+  "sections": {
+    "about": { "title": "Sobre mí", "mark": "01 — sobre mí" },
+    "experience": {
+      "title": "Trayectoria",
+      "mark": "02 — trayectoria",
+      "cta": "ver CV completo (PDF)"
+    },
+    "work": {
+      "title": "Trabajo seleccionado",
+      "mark": "03 — trabajo seleccionado",
+      "intro": "Una selección de sistemas que diseñé, construí u optimicé — la mayoría en MetrixAL, más mi trabajo actual en TDH."
+    },
+    "stack": {
+      "title": "Stack",
+      "mark": "04 — stack",
+      "intro": "Lo que opero en producción, visto como capas — del request del usuario hasta el hierro.",
+      "flow": "request"
+    },
+    "now": {
+      "title": "Ahora",
+      "mark": "05 — ahora",
+      "intro": "En qué estoy enfocado hoy: lo que diseño, cómo aplico la IA y lo que estudio.",
+      "updated": "última actualización"
+    }
+  },
+  "experience": {
+    "present": "Hoy",
+    "tdh": {
+      "role": "Desarrollador Fullstack · Programador",
+      "desc": "Desarrollo y mantengo turnos.tdh.com.co (.NET Core + Vue.js); propongo soluciones integrales e impulso la mejora continua de los sistemas."
+    },
+    "metrix": {
+      "role": "Backend Developer · liderazgo técnico de proyectos",
+      "desc": "Casi dos años construyendo y manteniendo sistemas: microservicios en Spring Boot (Kafka, Redis), procesos ETL, migración multi-inquilino con Database-per-Tenant, infraestructura DevSecOps (Gitea CI/CD, Docker, MinIO, AWS) y un clúster K3s en alta disponibilidad alineado a ISO 27001."
+    },
+    "lian": {
+      "role": "Desarrollador Backend Junior",
+      "desc": "Mi primer rol: desarrollo con Laravel y Vue.js, construcción de un e-commerce y soporte a sistemas internos."
+    }
+  },
+  "verbs": {
+    "develop": "desarrollo",
+    "govern": "gobierno",
+    "operate": "opero",
+    "model": "modelo",
+    "instrument": "instrumento · atraviesa todas las capas"
+  },
+  "nowLabels": {
+    "designing": "diseñando",
+    "designingMeta": "sistemas que escalan, resisten y evolucionan",
+    "applying": "aplicando",
+    "applyingMeta": "agentes, specs y revisión adversarial",
+    "studying": "estudiando",
+    "studyingMeta": "Politécnico Grancolombiano",
+    "improving": "mejorando",
+    "improvingMeta": "A2 · en formación hacia B1"
+  },
+  "nowValues": {
+    "designing": "Arquitectura limpia y hexagonal",
+    "applying": "IA con criterio",
+    "studying": "Ingeniería de Software",
+    "improving": "Inglés"
+  },
+  "error": {
+    "notFound": "Página no encontrada",
+    "notFoundText": "La ruta que buscas no existe o se movió a otra dirección.",
+    "generic": "Algo salió mal",
+    "genericText": "Ocurrió un error inesperado.",
+    "home": "volver al inicio",
+    "explore": "o salta a una sección"
+  },
+  "a11y": {
+    "downloadCv": "Descargar CV (PDF)",
+    "viewCv": "Ver CV",
+    "navDiagram": "Diagrama de secciones del sitio",
+    "navSections": "Secciones del sitio",
+    "newTab": "(abre en pestaña nueva)",
+    "skipToContent": "Saltar al contenido",
+    "switchLang": "Cambiar idioma a {lang}",
+    "toggleTheme": "Cambiar tema"
+  },
+  "cmdk": {
+    "close": "cerrar",
+    "copyEmail": "Copiar email",
+    "downloadCv": "Descargar CV",
+    "empty": "Sin resultados",
+    "navigate": "navegar",
+    "placeholder": "Buscar sección o acción…",
+    "run": "ejecutar",
+    "search": "Buscar",
+    "switchLang": "Cambiar idioma",
+    "title": "Paleta de comandos",
+    "toggleTheme": "Cambiar tema"
+  },
+  "contact": {
+    "whatsapp": "Hola Daniel 👋, llegué desde tu portafolio y me gustaría conversar contigo."
+  },
+  "colophon": {
+    "endpointsHead": "endpoints",
+    "lastUpdated": "última actualización",
+    "madeWith": "hecho con",
+    "from": "desde Neiva"
+  }
+}

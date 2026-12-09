@@ -9,7 +9,7 @@ pre-commit:
   parallel: true
   jobs:
     - name: biome
-      glob: '*.{js,ts,vue,json,jsonc,css}'
+      glob: '*.{js,mjs,ts,astro,svelte,json,jsonc,css}'
       # Arregla lo auto-corregible y re-agrega esos archivos al commit (stage_fixed).
       run: pnpm exec biome check --write --no-errors-on-unmatched {staged_files}
       stage_fixed: true

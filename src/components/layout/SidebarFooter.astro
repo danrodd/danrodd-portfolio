@@ -1,0 +1,87 @@
+---
+/**
+ * Pie del sidebar: separador + fila de social (email, WhatsApp, GitHub,
+ * LinkedIn, CV) y los controles de idioma y tema. Datos en data/contact.ts.
+ * Los logos de marca son SVG inline (lucide ya no los trae).
+ */
+import FileText from '@lucide/astro/icons/file-text'
+import Mail from '@lucide/astro/icons/mail'
+import { CONTACT } from '../../data/contact'
+import { type Locale, t } from '../../i18n'
+import IconGithub from '../icons/IconGithub.astro'
+import IconLinkedin from '../icons/IconLinkedin.astro'
+import IconWhatsapp from '../icons/IconWhatsapp.astro'
+import LangToggle from '../ui/LangToggle.astro'
+import ThemeToggle from '../ui/ThemeToggle.astro'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+
+// WhatsApp con mensaje prellenado bilingüe (?text=…), codificado para la URL.
+const whatsappUrl = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(t(locale, 'contact.whatsapp'))}`
+---
+
+<div class="mt-10 flex flex-col gap-5 border-t border-line pt-5">
+  <ul class="flex items-center gap-4">
+    <li>
+      <a
+        href={`mailto:${CONTACT.email}`}
+        aria-label="Email"
+        class="text-muted transition-colors hover:text-accent"
+      >
+        <Mail size={20} />
+      </a>
+    </li>
+    <li>
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener"
+        aria-label="WhatsApp"
+        class="text-muted transition-colors hover:text-accent"
+      >
+        <IconWhatsapp />
+      </a>
+    </li>
+    <li>
+      <a
+        href={CONTACT.github}
+        target="_blank"
+        rel="noopener"
+        aria-label="GitHub"
+        class="text-muted transition-colors hover:text-accent"
+      >
+        <IconGithub />
+      </a>
+    </li>
+    <li>
+      <a
+        href={CONTACT.linkedin}
+        target="_blank"
+        rel="noopener"
+        aria-label="LinkedIn"
+        class="text-muted transition-colors hover:text-accent"
+      >
+        <IconLinkedin />
+      </a>
+    </li>
+    <li>
+      <a
+        href={CONTACT.cv}
+        target="_blank"
+        rel="noopener"
+        aria-label={t(locale, 'a11y.viewCv')}
+        class="text-muted transition-colors hover:text-accent"
+      >
+        <FileText size={20} />
+      </a>
+    </li>
+  </ul>
+
+  <div class="flex items-center gap-2">
+    <LangToggle locale={locale} />
+    <ThemeToggle locale={locale} />
+  </div>
+</div>

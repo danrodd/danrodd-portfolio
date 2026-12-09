@@ -1,0 +1,85 @@
+---
+/**
+ * Página única (home) para un idioma: shell del sitio (skip link, HUD, nav
+ * móvil, command palette, grid sidebar | contenido) + las secciones en el orden
+ * de NAV_SECTIONS y el colofón. Las rutas / y /en solo la renderizan.
+ */
+import { NAV_SECTIONS } from '../data/nav'
+import { homePath, type Locale, otherLocale, t } from '../i18n'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import CommandPalette from './layout/CommandPalette.svelte'
+import MobileNav from './layout/MobileNav.astro'
+import TheColophon from './layout/TheColophon.astro'
+import TheHud from './layout/TheHud.astro'
+import TheSidebar from './layout/TheSidebar.astro'
+import SectionAbout from './sections/SectionAbout.astro'
+import SectionExperience from './sections/SectionExperience.astro'
+import SectionNow from './sections/SectionNow.astro'
+import SectionStack from './sections/SectionStack.astro'
+import SectionWork from './sections/SectionWork.astro'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+
+const cmdkKeys = [
+  'title',
+  'placeholder',
+  'empty',
+  'navigate',
+  'run',
+  'close',
+  'toggleTheme',
+  'switchLang',
+  'copyEmail',
+  'downloadCv'
+] as const
+const cmdkLabels = Object.fromEntries(cmdkKeys.map((k) => [k, t(locale, `cmdk.${k}`)])) as Record<
+  (typeof cmdkKeys)[number],
+  string
+>
+const sections = NAV_SECTIONS.map((s) => ({
+  id: s.id,
+  label: `${s.num} · ${t(locale, `nav.${s.id}`)}`
+}))
+---
+
+<BaseLayout locale={locale} seo>
+  <div class="min-h-screen bg-bg text-ink">
+    {/* Accesibilidad: salto al contenido */}
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-bg"
+    >
+      {t(locale, 'a11y.skipToContent')}
+    </a>
+
+    <TheHud locale={locale} />
+    <MobileNav locale={locale} />
+    <CommandPalette
+      client:load
+      labels={cmdkLabels}
+      sections={sections}
+      altHref={homePath(otherLocale(locale))}
+    />
+
+    <div class="mx-auto grid max-w-[1240px] gap-12 px-7 lg:grid-cols-[320px_1fr] lg:gap-20">
+      <TheSidebar
+        locale={locale}
+        class="lg:sticky lg:top-8 lg:h-[calc(100vh-2rem)] lg:overflow-y-auto"
+      />
+
+      <main id="main" class="min-w-0">
+        <div class="py-14">
+          <SectionAbout locale={locale} />
+          <SectionExperience locale={locale} />
+          <SectionWork locale={locale} />
+          <SectionStack locale={locale} />
+          <SectionNow locale={locale} />
+          <TheColophon locale={locale} />
+        </div>
+      </main>
+    </div>
+  </div>
+</BaseLayout>

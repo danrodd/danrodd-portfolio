@@ -1,0 +1,24 @@
+---
+/**
+ * Columna izquierda del shell. Solo compone sus tres partes:
+ *   <SidebarIdentity /> — avatar, nombre, rol, pitch
+ *   <SidebarNav />      — diagrama de secciones (desktop) con scroll-spy
+ *   <SidebarFooter />   — social + controles de idioma/tema
+ */
+import type { Locale } from '../../i18n'
+import SidebarFooter from './SidebarFooter.astro'
+import SidebarIdentity from './SidebarIdentity.astro'
+import SidebarNav from './SidebarNav.astro'
+
+interface Props {
+  locale: Locale
+  class?: string
+}
+const { locale, class: className } = Astro.props
+---
+
+<aside class:list={['flex h-full flex-col justify-between py-14', className]}>
+  <SidebarIdentity locale={locale} />
+  <SidebarNav locale={locale} />
+  <SidebarFooter locale={locale} />
+</aside>

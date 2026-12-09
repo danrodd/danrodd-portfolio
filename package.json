@@ -1,42 +1,38 @@
 {
-  "name": "dannrodd-portfolio",
+  "name": "danrodd-portfolio",
   "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "nuxt build",
-    "generate": "nuxt generate",
-    "dev": "nuxt dev",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare && lefthook install",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "postinstall": "lefthook install",
     "lint": "biome lint",
     "format": "biome format --write",
     "check": "biome check --write",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "astro check",
+    "test": "node scripts/smoke.mjs",
+    "cv:pdf": "node scripts/cv-pdf.mjs"
   },
   "dependencies": {
-    "@nuxt/content": "3.14.0",
-    "@nuxt/fonts": "^0.14.0",
-    "@nuxtjs/color-mode": "^4.0.0",
-    "@nuxtjs/i18n": "^10.4.0",
-    "@nuxtjs/sitemap": "^8.0.15",
-    "@resvg/resvg-js": "^2.6.2",
-    "@tailwindcss/vite": "^4.3.0",
-    "@vueuse/nuxt": "14.3.0",
-    "lucide-vue-next": "0.577.0",
-    "nuxt": "^4.4.6",
-    "nuxt-og-image": "^6.5.1",
-    "nuxt-seo-utils": "8.1.11",
-    "satori": "^0.26.0",
-    "shadcn-nuxt": "2.7.3",
-    "tailwindcss": "^4.3.0"
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/svelte": "^9.1.6",
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@lucide/astro": "^1.89.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "svelte": "^5.60.2",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "2.4.16",
-    "better-sqlite3": "^12.10.0",
     "lefthook": "^2.1.9",
-    "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.3"
+    "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@11.5.0"
 }

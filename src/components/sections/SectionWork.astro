@@ -1,0 +1,163 @@
+---
+/**
+ * 03 · Trabajo seleccionado. Tarjetas de caso desde content/cases/{locale}/*.md.
+ * El título es un botón que despliega un drawer con el cuerpo del .md (prosa).
+ * Acordeón de un solo caso abierto a la vez (script al final).
+ */
+import { getCollection, render } from 'astro:content'
+import { type Locale, t } from '../../i18n'
+import SectionHeading from './SectionHeading.astro'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+
+const entries = (await getCollection('cases', (entry) => entry.data.locale === locale)).sort(
+  (a, b) => a.data.order - b.data.order
+)
+const cases = await Promise.all(
+  entries.map(async (entry) => ({ ...entry.data, Content: (await render(entry)).Content }))
+)
+
+// id válido para aria-controls (sin "/").
+const drawerId = (code: string) => `case-${code.replace('/', '-')}`
+---
+
+<section id="work" class="mb-[88px] scroll-mt-24">
+  <SectionHeading title={t(locale, 'sections.work.title')} mark={t(locale, 'sections.work.mark')} />
+  <p class="mb-[30px] max-w-[60ch] text-[0.95rem] leading-relaxed text-muted">
+    {t(locale, 'sections.work.intro')}
+  </p>
+
+  <ol class="flex flex-col">
+    {
+      cases.map((c) => (
+        <li class="-mx-[22px] grid grid-cols-1 gap-2 rounded-[10px] px-[22px] py-[22px] transition-colors hover:bg-bg-soft sm:grid-cols-[110px_1fr] sm:gap-[22px]">
+          <div class="flex flex-col gap-1 pt-1 font-mono">
+            <span class="text-[0.72rem] font-medium tracking-wide text-muted">{c.year}</span>
+            <span class="text-[0.68rem] text-dim">{c.code}</span>
+          </div>
+
+          <div>
+            <h3 class="mb-2 text-base font-semibold leading-tight">
+              <button
+                type="button"
+                data-case-toggle
+                aria-expanded="false"
+                aria-controls={drawerId(c.code)}
+                class="group/btn inline-flex cursor-pointer items-baseline gap-2 text-left text-ink transition-colors hover:text-accent"
+              >
+                <span>{c.title}</span>
+                <span
+                  data-case-arrow
+                  class="text-[0.8em] text-dim transition-transform group-hover/btn:text-accent"
+                  aria-hidden="true"
+                >
+                  ↓
+                </span>
+              </button>
+            </h3>
+
+            <p class="mb-3 text-[0.92rem] leading-relaxed text-muted">{c.description}</p>
+
+            {c.impact && (
+              <p class="mb-3 flex flex-wrap items-center gap-2 font-mono text-[0.76rem]">
+                <span class="text-muted">{c.impactLabel}</span>
+                <span class="font-semibold text-accent">{c.impact}</span>
+                {c.pct && (
+                  <>
+                    <span class="text-dim">·</span>
+                    <span class="rounded-full bg-accent px-2 py-0.5 text-[0.7rem] font-bold text-paper">
+                      {c.pct}
+                    </span>
+                  </>
+                )}
+              </p>
+            )}
+
+            <ul class="flex flex-wrap gap-1.5">
+              {c.stack.map((tech) => (
+                <li class="rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[0.68rem] font-medium text-accent-ink">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Drawer: cuerpo del caso (markdown). Ocupa el ancho completo de la fila. */}
+          <div
+            id={drawerId(c.code)}
+            hidden
+            role="region"
+            aria-label={c.title}
+            tabindex="-1"
+            class="case-prose col-span-full mt-2 rounded-[10px] border border-line bg-paper p-5 text-sm focus:outline-none"
+          >
+            <c.Content />
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<script>
+  const toggles = [...document.querySelectorAll<HTMLButtonElement>('[data-case-toggle]')]
+
+  const setOpen = (btn: HTMLButtonElement, open: boolean) => {
+    const drawer = document.getElementById(btn.getAttribute('aria-controls') ?? '')
+    btn.setAttribute('aria-expanded', String(open))
+    btn.querySelector('[data-case-arrow]')?.classList.toggle('rotate-180', open)
+    if (drawer) drawer.hidden = !open
+    // Move focus into the drawer when it opens so AT users land inside it.
+    if (open) drawer?.focus()
+  }
+
+  for (const btn of toggles) {
+    btn.addEventListener('click', () => {
+      const willOpen = btn.getAttribute('aria-expanded') !== 'true'
+      for (const other of toggles) if (other !== btn) setOpen(other, false)
+      setOpen(btn, willOpen)
+    })
+  }
+</script>
+
+<style>
+  .case-prose:not([hidden]) {
+    animation: drawer-in 200ms ease;
+  }
+  @keyframes drawer-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case-prose:not([hidden]) {
+      animation: none;
+    }
+  }
+
+  /* Prosa del cuerpo del caso renderizado desde markdown. */
+  .case-prose :global(p) {
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .case-prose :global(p + p) {
+    margin-top: 0.75rem;
+  }
+  .case-prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--bg-soft);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .case-prose :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

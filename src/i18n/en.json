@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "title": "Daniel Andrés Rodríguez — Software Developer · Architecture · AI",
+    "description": "Software developer with an architecture focus. AI executes; judgment leads."
+  },
+  "role": "Software development · Architecture · AI led by judgment",
+  "pitch": "AI executes; judgment leads. I design systems built to scale, endure and evolve — not just to get by.",
+  "nav": {
+    "about": "About",
+    "experience": "Experience",
+    "work": "Work",
+    "stack": "Stack",
+    "now": "Now"
+  },
+  "sections": {
+    "about": { "title": "About", "mark": "01 — about" },
+    "experience": {
+      "title": "Experience",
+      "mark": "02 — experience",
+      "cta": "view full CV (PDF)"
+    },
+    "work": {
+      "title": "Selected work",
+      "mark": "03 — selected work",
+      "intro": "A selection of systems I designed, built or optimized — most at MetrixAL, plus my current work at TDH."
+    },
+    "stack": {
+      "title": "Stack",
+      "mark": "04 — stack",
+      "intro": "What I operate in production, seen as layers — from the user request down to the metal.",
+      "flow": "request"
+    },
+    "now": {
+      "title": "Now",
+      "mark": "05 — now",
+      "intro": "What I'm focused on today: what I design, how I apply AI and what I study.",
+      "updated": "last updated"
+    }
+  },
+  "experience": {
+    "present": "Present",
+    "tdh": {
+      "role": "Fullstack Developer",
+      "desc": "I develop and maintain turnos.tdh.com.co (.NET Core + Vue.js); I propose end-to-end solutions and drive continuous improvement of the systems."
+    },
+    "metrix": {
+      "role": "Backend Developer · technical lead on projects",
+      "desc": "Nearly two years building and maintaining systems: Spring Boot microservices (Kafka, Redis), ETL processes, multi-tenant migration with Database-per-Tenant, DevSecOps infrastructure (Gitea CI/CD, Docker, MinIO, AWS) and a high-availability K3s cluster aligned to ISO 27001."
+    },
+    "lian": {
+      "role": "Junior Backend Developer",
+      "desc": "My first role: development with Laravel and Vue.js, building an e-commerce and supporting internal systems."
+    }
+  },
+  "verbs": {
+    "develop": "develop",
+    "govern": "govern",
+    "operate": "operate",
+    "model": "model",
+    "instrument": "instrument · crosses every layer"
+  },
+  "nowLabels": {
+    "designing": "designing",
+    "designingMeta": "systems built to scale, endure and evolve",
+    "applying": "applying",
+    "applyingMeta": "agents, specs and adversarial review",
+    "studying": "studying",
+    "studyingMeta": "Politécnico Grancolombiano",
+    "improving": "improving",
+    "improvingMeta": "A2 · working toward B1"
+  },
+  "nowValues": {
+    "designing": "Clean & hexagonal architecture",
+    "applying": "AI led by judgment",
+    "studying": "Software Engineering",
+    "improving": "English"
+  },
+  "error": {
+    "notFound": "Page not found",
+    "notFoundText": "The route you are looking for does not exist or has moved.",
+    "generic": "Something went wrong",
+    "genericText": "An unexpected error occurred.",
+    "home": "back to home",
+    "explore": "or jump to a section"
+  },
+  "a11y": {
+    "downloadCv": "Download CV (PDF)",
+    "viewCv": "View CV",
+    "navDiagram": "Site sections diagram",
+    "navSections": "Site sections",
+    "newTab": "(opens in new tab)",
+    "skipToContent": "Skip to content",
+    "switchLang": "Switch language to {lang}",
+    "toggleTheme": "Toggle theme"
+  },
+  "cmdk": {
+    "close": "close",
+    "copyEmail": "Copy email",
+    "downloadCv": "Download CV",
+    "empty": "No results",
+    "navigate": "navigate",
+    "placeholder": "Search a section or action…",
+    "run": "run",
+    "search": "Search",
+    "switchLang": "Switch language",
+    "title": "Command palette",
+    "toggleTheme": "Toggle theme"
+  },
+  "contact": {
+    "whatsapp": "Hi Daniel 👋, I came from your portfolio and I'd like to chat with you."
+  },
+  "colophon": {
+    "endpointsHead": "endpoints",
+    "lastUpdated": "last updated",
+    "madeWith": "made with",
+    "from": "from Neiva"
+  }
+}
