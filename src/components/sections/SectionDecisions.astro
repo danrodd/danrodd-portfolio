@@ -1,0 +1,48 @@
+---
+/** 04 · Decisiones públicas. Lista de ADRs desde content/adrs/{locale}/*.md. */
+import { getCollection } from 'astro:content'
+import { type Locale, t } from '../../i18n'
+import SectionHeading from './SectionHeading.astro'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+
+const adrs = (await getCollection('adrs', (entry) => entry.data.locale === locale)).sort(
+  (a, b) => a.data.order - b.data.order
+)
+---
+
+<section id="decisions" class="mb-[88px] scroll-mt-24">
+  <SectionHeading
+    title={t(locale, 'sections.decisions.title')}
+    mark={t(locale, 'sections.decisions.mark')}
+  />
+  <p class="mb-[30px] max-w-[60ch] text-[0.95rem] leading-relaxed text-muted">
+    {t(locale, 'sections.decisions.intro')}
+  </p>
+
+  <ol class="-mx-[14px] flex flex-col">
+    {
+      adrs.map(({ data: adr }) => (
+        <li class="border-b border-line last:border-none">
+          {/* Detail routes are not yet available; rendered as a non-interactive row. */}
+          <div
+            aria-disabled="true"
+            title={t(locale, 'sections.decisions.comingSoon')}
+            class="grid cursor-default grid-cols-1 items-baseline gap-1 rounded-md p-[14px] sm:grid-cols-[72px_1fr_auto] sm:gap-[18px]"
+          >
+            <span class="font-mono text-[0.72rem] font-medium tracking-wide text-dim">
+              {adr.date}
+            </span>
+            <span class="text-[0.94rem] font-medium text-ink">{adr.title}</span>
+            <span class="justify-self-start rounded-full bg-bg-soft px-2 py-0.5 font-mono text-[0.68rem] text-muted sm:justify-self-auto">
+              {adr.code}
+            </span>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

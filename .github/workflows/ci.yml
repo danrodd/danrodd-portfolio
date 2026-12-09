@@ -34,7 +34,7 @@ jobs:
         run: pnpm typecheck
 
       - name: Build (SSG)
-        run: pnpm generate
+        run: pnpm build
 
       - name: Smoke test (static output)
         run: pnpm test

@@ -1,0 +1,33 @@
+---
+/**
+ * Toggle de tema claro/oscuro. El ícono se resuelve por CSS con la clase .dark
+ * de <html> (puesta antes del primer pintado), así no hay parpadeo: Sol en
+ * oscuro, Luna en claro.
+ */
+import Moon from '@lucide/astro/icons/moon'
+import Sun from '@lucide/astro/icons/sun'
+import { type Locale, t } from '../../i18n'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label={t(locale, 'a11y.toggleTheme')}
+  class="cursor-pointer inline-flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink"
+>
+  <Sun size={14} class="hidden dark:block" />
+  <Moon size={14} class="dark:hidden" />
+</button>
+
+<script>
+  import { toggleTheme } from '../../utils/theme'
+
+  for (const btn of document.querySelectorAll('[data-theme-toggle]')) {
+    btn.addEventListener('click', toggleTheme)
+  }
+</script>

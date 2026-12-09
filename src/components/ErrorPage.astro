@@ -1,0 +1,87 @@
+---
+/**
+ * Página 404 on-brand: tarjeta oscura estilo "respuesta HTTP" + invitación a
+ * volver + accesos directos a secciones. Una por idioma (/404 y /en/404).
+ */
+import { NAV_SECTIONS } from '../data/nav'
+import { SITE_NAME } from '../data/site'
+import { homePath, type Locale, t } from '../i18n'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import DarkCard from './ui/DarkCard.astro'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const home = homePath(locale)
+---
+
+<BaseLayout locale={locale} title={`404 · ${SITE_NAME}`} noindex>
+  <div class="flex min-h-screen flex-col items-center justify-center bg-bg px-6 py-16 text-ink">
+    {/* Tarjeta oscura: la "respuesta" del servidor al recurso inexistente */}
+    <DarkCard class="w-full max-w-md p-5">
+      <div
+        class="pointer-events-none absolute -top-1/2 -right-[15%] h-72 w-72 rounded-full"
+        style="background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 65%)"
+      >
+      </div>
+
+      <div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+        <span class="font-mono text-[0.78rem] font-medium text-[#e8eae5]">{SITE_NAME}</span>
+        <span class="flex items-center gap-1.5 font-mono text-[0.7rem] font-semibold text-[#f87171]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#f87171] shadow-[0_0_8px_#f87171]"></span>
+          404
+        </span>
+      </div>
+
+      <div class="space-y-1.5 font-mono text-[0.8rem] leading-relaxed">
+        <p class="truncate text-[#f0f2ed]/60">
+          <span class="text-[#34d399]">$</span> GET <span data-error-path>/</span>
+        </p>
+        <p class="text-[#f0f2ed]">
+          HTTP/1.1 <span class="text-[#f87171]">404</span>
+          Not Found
+        </p>
+        <p class="pt-1 text-[#f0f2ed]/55"># {t(locale, 'error.notFoundText')}</p>
+      </div>
+    </DarkCard>
+
+    {/* Invitación a volver */}
+    <button
+      type="button"
+      data-go-home={home}
+      class="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-mono text-sm text-bg transition-colors hover:bg-accent"
+    >
+      <span>←</span> {t(locale, 'error.home')}
+    </button>
+
+    {/* Accesos directos a secciones */}
+    <p class="mt-10 mb-4 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-dim">
+      {t(locale, 'error.explore')}
+    </p>
+    <nav
+      class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
+      aria-label={t(locale, 'a11y.navSections')}
+    >
+      {
+        NAV_SECTIONS.map((section) => (
+          <a
+            href={`${home}#${section.id}`}
+            class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-muted transition-colors hover:text-accent"
+          >
+            {section.num} · {t(locale, `nav.${section.id}`)}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</BaseLayout>
+
+<script>
+  // Muestra la ruta solicitada (la página se sirve igual para cualquier URL inexistente).
+  const path = document.querySelector('[data-error-path]')
+  if (path) path.textContent = location.pathname + location.search + location.hash
+
+  const home = document.querySelector<HTMLButtonElement>('[data-go-home]')
+  home?.addEventListener('click', () => location.assign(home.dataset.goHome ?? '/'))
+</script>

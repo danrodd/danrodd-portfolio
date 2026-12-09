@@ -1,0 +1,21 @@
+---
+/**
+ * Toggle de idioma ES/EN: enlace a la ruta localizada equivalente
+ * (prerenderizable y SEO-friendly). Muestra el idioma actual.
+ */
+import { homePath, type Locale, otherLocale, t } from '../../i18n'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const target = otherLocale(locale)
+---
+
+<a
+  href={homePath(target)}
+  class="inline-flex h-8 items-center rounded-full border border-line px-3 font-mono text-[0.7rem] tracking-wide text-muted transition-colors hover:border-line-strong hover:text-ink"
+  aria-label={t(locale, 'a11y.switchLang', { lang: target.toUpperCase() })}
+>
+  {locale.toUpperCase()}
+</a>

@@ -1,0 +1,145 @@
+---
+/**
+ * Documento base: <html lang>, SEO (canonical, hreflang, OG/Twitter, JSON-LD),
+ * fuentes self-hosted y los scripts inline previos al primer pintado
+ * (modo de color sin flash y detección de idioma en la raíz).
+ */
+import '@fontsource-variable/inter-tight'
+import '@fontsource-variable/jetbrains-mono'
+import '@fontsource/instrument-serif/400-italic.css'
+import '../styles/main.css'
+import { CONTACT } from '../data/contact'
+import { LANG_COOKIE, SITE_NAME, SITE_URL, THEME_STORAGE_KEY } from '../data/site'
+import { homePath, LANGUAGE_TAGS, LOCALES, type Locale, t } from '../i18n'
+
+interface Props {
+  locale: Locale
+  title?: string
+  /** Home pages: emit canonical/hreflang/OG and run the root language redirect. */
+  seo?: boolean
+  noindex?: boolean
+}
+
+const { locale, title = SITE_NAME, seo = false, noindex = false } = Astro.props
+
+const abs = (path: string) => (path === '/' ? SITE_URL : `${SITE_URL}${path}`)
+const ogTag = (l: Locale) => LANGUAGE_TAGS[l].replace('-', '_')
+const ogImage = `${SITE_URL}/og-${locale}.png`
+const description = t(locale, 'meta.description')
+const ogTitle = t(locale, 'meta.title')
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE_NAME,
+  url: SITE_URL,
+  jobTitle: 'Fullstack Software Developer',
+  email: CONTACT.email,
+  sameAs: [CONTACT.github, CONTACT.linkedin],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Neiva',
+    addressCountry: 'CO'
+  }
+})
+---
+
+<!doctype html>
+<html dir="ltr" lang={LANGUAGE_TAGS[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {
+      seo && (
+        <>
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:image" content={ogImage} />
+          <meta name="twitter:image:src" content={ogImage} />
+          <meta property="og:image" content={ogImage} />
+          <meta property="og:image:type" content="image/png" />
+          <meta property="og:image:width" content="1200" />
+          <meta name="twitter:image:width" content="1200" />
+          <meta property="og:image:height" content="600" />
+          <meta name="twitter:image:height" content="600" />
+          <meta property="og:type" content="website" />
+          <link rel="alternate" href={abs(homePath('es'))} hreflang="x-default" />
+          {LOCALES.map((l) => (
+            <>
+              <link rel="alternate" href={abs(homePath(l))} hreflang={l} />
+              <link rel="alternate" href={abs(homePath(l))} hreflang={LANGUAGE_TAGS[l]} />
+            </>
+          ))}
+          <link rel="canonical" href={abs(homePath(locale))} />
+          <meta property="og:url" content={abs(homePath(locale))} />
+          <meta property="og:locale" content={ogTag(locale)} />
+          {LOCALES.filter((l) => l !== locale).map((l) => (
+            <meta property="og:locale:alternate" content={ogTag(l)} />
+          ))}
+        </>
+      )
+    }
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* Pista para agentes/LLMs: resumen machine-readable del perfil (convención llms.txt) */}
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
+    {
+      seo && (
+        <>
+          <meta name="description" content={description} />
+          <meta property="og:site_name" content={SITE_NAME} />
+          <meta property="og:title" content={ogTitle} />
+          <meta property="og:description" content={description} />
+          <meta name="twitter:title" content={ogTitle} />
+          <meta name="twitter:description" content={description} />
+        </>
+      )
+    }
+    {/* Modo de color antes del primer pintado: clase .dark/.light en <html>.
+         Preferencia en localStorage; sin ella se sigue prefers-color-scheme. */}
+    <script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
+      const root = document.documentElement
+      const mq = window.matchMedia('(prefers-color-scheme: dark)')
+      const apply = (mode) => {
+        root.classList.remove('dark', 'light')
+        root.classList.add(mode)
+      }
+      let pref = null
+      try {
+        pref = localStorage.getItem(key)
+      } catch {}
+      apply(pref === 'dark' || pref === 'light' ? pref : mq.matches ? 'dark' : 'light')
+      if (!pref) {
+        mq.addEventListener('change', (e) => {
+          if (!localStorage.getItem(key)) apply(e.matches ? 'dark' : 'light')
+        })
+      }
+    </script>
+    {
+      seo && (
+        <script is:inline define:vars={{ cookie: LANG_COOKIE, locale }}>
+          // Idioma: en la primera visita a "/" (sin cookie) redirige a /en si el
+          // navegador prefiere inglés. Luego la cookie recuerda el idioma visitado.
+          const hasCookie = document.cookie.split('; ').some((c) => c.startsWith(`${cookie}=`))
+          const setLang = (l) => {
+            document.cookie = `${cookie}=${l}; path=/; max-age=31536000; samesite=lax`
+          }
+          // First supported language in the browser's preference list.
+          const browserLang = (navigator.languages ?? [navigator.language])
+            .map((l) => l.toLowerCase().slice(0, 2))
+            .find((l) => l === 'es' || l === 'en')
+          if (!hasCookie && location.pathname === '/' && browserLang === 'en') {
+            setLang('en')
+            location.replace('/en')
+          } else {
+            setLang(locale)
+          }
+        </script>
+      )
+    }
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
