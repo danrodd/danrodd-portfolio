@@ -1,0 +1,255 @@
+<!doctype html>
+<!--
+  Source of public/cv.pdf. The CV is a formal document for recruiters (legal employer
+  names, exact dates, phone) and is intentionally independent from the site data.
+  Regenerate the PDF with: pnpm cv:pdf
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>CV — Daniel Rodríguez</title>
+    <style>
+      @font-face {
+        font-family: 'Inter Tight';
+        src: url('../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2')
+          format('woff2');
+        font-weight: 100 900;
+      }
+      @page {
+        size: A4;
+        margin: 14mm 15.9mm;
+      }
+      :root {
+        --ink: #1a1a1a;
+        --body: #333;
+        --muted: #555;
+        --accent: #047857;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: 'Inter Tight', 'Segoe UI', Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.4;
+        color: var(--body);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      h1 {
+        font-size: 23pt;
+        font-weight: 700;
+        line-height: 1.15;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+      .headline {
+        margin-top: 2pt;
+        font-size: 11pt;
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .contact {
+        margin-top: 6pt;
+        font-size: 9pt;
+        color: var(--muted);
+      }
+      .contact span {
+        white-space: nowrap;
+      }
+      .contact svg {
+        width: 7pt;
+        height: 7pt;
+        margin-right: 3pt;
+        vertical-align: -0.5pt;
+        stroke: var(--accent);
+        fill: none;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .contact .sep {
+        margin: 0 5pt;
+      }
+      .summary {
+        margin-top: 12pt;
+        color: #2a2a2a;
+      }
+      h2 {
+        margin: 18pt 0 8pt;
+        padding-bottom: 4pt;
+        border-bottom: 1pt solid var(--accent);
+        font-size: 10.5pt;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        break-after: avoid;
+      }
+      .rows {
+        display: grid;
+        grid-template-columns: 119pt 1fr;
+        row-gap: 3pt;
+      }
+      .rows dt {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .job,
+      .edu {
+        margin-bottom: 9pt;
+        break-inside: avoid;
+      }
+      .job header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 10.5pt;
+      }
+      .job strong,
+      .edu strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .org {
+        color: var(--muted);
+      }
+      .date {
+        font-size: 9pt;
+        color: var(--muted);
+      }
+      .meta {
+        font-size: 9pt;
+        color: var(--accent);
+      }
+      .edu .date {
+        display: block;
+      }
+      ul {
+        margin-top: 4pt;
+        padding-left: 12pt;
+        color: var(--ink);
+      }
+      li {
+        margin-bottom: 2pt;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Daniel Andrés Rodríguez</h1>
+    <p class="headline">IA · Arquitectura de Software · Desarrollo Backend (.NET, Java)</p>
+
+    <p class="contact">
+      <span><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>Neiva, Huila, Colombia</span><span class="sep">·</span><span><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" /></svg>(57) 301 2106430</span><span class="sep">·</span><span><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg><a href="mailto:contacto@danrodd.dev">contacto@danrodd.dev</a></span><span class="sep">·</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" /></svg><a href="https://danrodd.dev">danrodd.dev</a></span><span class="sep">·</span>
+      <br />
+      <span><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" /><path d="M8 11v6M8 7v.01M12 17v-6M16 17v-3.5a2.5 2.5 0 0 0-4-2" /></svg><a href="https://www.linkedin.com/in/danrodd">linkedin.com/in/danrodd</a></span><span class="sep">·</span><span><svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.4-2.5-1-3.5.3-1.1.3-2.3 0-3.5 0 0-1 0-3 1.5a10.3 10.3 0 0 0-5.5 0C7.5 2 6.5 2 6.5 2c-.3 1.2-.3 2.4 0 3.5A5.4 5.4 0 0 0 5.5 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1-.8 1.7-.2.6-.3 1.2-.2 1.8v4M9 18c-4.5 2-5-2-7-2" /></svg><a href="https://github.com/danrodd">github.com/danrodd</a></span>
+    </p>
+
+    <p class="summary">
+      Desarrollador de software con enfoque en arquitectura, potenciado por IA. Diseño sistemas
+      pensados para escalar, mantenerse y evolucionar, no solo para resolver el problema del momento.
+      Experiencia liderando decisiones técnicas, construyendo y migrando sistemas a medida, y
+      optimizando procesos críticos (de minutos a segundos). Veo la IA como una herramienta poderosa:
+      ella ejecuta y yo defino qué construir, cómo estructurarlo y por qué. El criterio dirige.
+    </p>
+
+    <h2>Competencias técnicas</h2>
+    <dl class="rows">
+      <dt>Backend</dt>
+      <dd>.NET Core · Java · Spring Boot · Python (FastAPI) · PHP (Laravel)</dd>
+      <dt>Frontend</dt>
+      <dd>Vue.js · Nuxt (SSR, Pinia) · Next.js · Astro · Tailwind CSS</dd>
+      <dt>Arquitectura</dt>
+      <dd>Microservicios · Event-Driven · API Gateway · REST APIs · ETL</dd>
+      <dt>Datos &amp; Mensajería</dt>
+      <dd>PostgreSQL · SQL Server · MariaDB · MongoDB · Redis · Kafka</dd>
+      <dt>Cloud &amp; Infraestructura</dt>
+      <dd>AWS (EC2, S3, VPN) · Docker · Nginx · Linux · MinIO</dd>
+      <dt>DevSecOps</dt>
+      <dd>CI/CD (Gitea / Forgejo) · SSL/TLS · Vaultwarden · Nginx Proxy Manager</dd>
+      <dt>Liderazgo</dt>
+      <dd>Liderazgo técnico · Decisiones arquitectónicas · Buenas prácticas · Mentoría</dd>
+    </dl>
+
+    <h2>Experiencia laboral</h2>
+
+    <article class="job">
+      <header>
+        <span><strong>Programador</strong> <span class="org">— TDH Soluciones en Logística</span></span>
+        <span class="date">Abr. 2026 – Actualidad</span>
+      </header>
+      <p class="meta">Neiva, Huila · Presencial · Jornada completa</p>
+      <ul>
+        <li>Desarrollo y mantenimiento de sistemas internos de la empresa.</li>
+        <li>Desarrollé sistemas a medida para procesos operativos.</li>
+        <li>Migré sistemas heredados hacia tecnologías modernas.</li>
+        <li>Propuse e implementé herramientas para mejorar procesos.</li>
+        <li>Participo en la planeación de la migración del ERP corporativo hacia tecnologías modernas.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <span><strong>Líder Técnico de Desarrollo</strong> <span class="org">— Metrix AL</span></span>
+        <span class="date">Jul. 2024 – Mar. 2026</span>
+      </header>
+      <p class="meta">Neiva, Huila · Presencial · Jornada completa · 1 año 9 meses</p>
+      <ul>
+        <li>Definí la arquitectura de microservicios y las buenas prácticas de desarrollo del equipo.</li>
+        <li>Implementé microservicios con Spring Boot integrados con Kafka, Redis y API Gateway.</li>
+        <li>
+          Desarrollé procesos ETL sobre bases de datos con millones de registros, reduciendo tiempos de
+          carga de más de 10 minutos a segundos.
+        </li>
+        <li>Integré servicios externos como la API de WhatsApp.</li>
+        <li>Administré infraestructura con Docker, Nginx Proxy Manager, Redis, MinIO y Vaultwarden.</li>
+        <li>
+          Implementé despliegues en AWS (EC2, VPN en red privada), logrando mayor disponibilidad de
+          servicios.
+        </li>
+        <li>
+          Desarrollé aplicaciones fullstack con Vue.js y Nuxt (SSR, Pinia, Nginx), mejorando la
+          experiencia del usuario final.
+        </li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <span><strong>Web Developer</strong> <span class="org">— Roseco Studio</span></span>
+        <span class="date">Jun. 2018 – Jul. 2018</span>
+      </header>
+      <p class="meta">2 meses</p>
+      <ul>
+        <li>Maquetación, desarrollo y montaje de páginas web mediante CMS.</li>
+        <li>Proyectos: myaccuratemedia, educarecapital, ligauniversitaria.</li>
+      </ul>
+    </article>
+
+    <h2>Formación</h2>
+    <div class="edu">
+      <strong>Ingeniería de Software — Politécnico Grancolombiano</strong>
+      <span class="date">En curso · Sept. 2025 – Feb. 2027 (esperada)</span>
+    </div>
+    <div class="edu">
+      <strong>Tecnólogo en Análisis y Desarrollo de Software — SENA</strong>
+      <span class="date">Abr. 2022 – Jul. 2024</span>
+    </div>
+    <div class="edu">
+      <strong>Técnico en Programación de Software</strong>
+      <span class="date">Feb. 2020 – Nov. 2021</span>
+    </div>
+
+    <h2>Idiomas</h2>
+    <dl class="rows">
+      <dt>Español</dt>
+      <dd>Nativo</dd>
+      <dt>Inglés</dt>
+      <dd>A2 · en formación hacia B1</dd>
+    </dl>
+  </body>
+</html>

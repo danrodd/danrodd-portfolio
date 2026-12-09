@@ -12,7 +12,8 @@
     "format": "biome format --write",
     "check": "biome check --write",
     "typecheck": "astro check",
-    "test": "node scripts/smoke.mjs"
+    "test": "node scripts/smoke.mjs",
+    "cv:pdf": "node scripts/cv-pdf.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

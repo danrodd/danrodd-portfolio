@@ -34,10 +34,10 @@ una herramienta poderosa: ella ejecuta y el criterio dirige.
 
 - **Backend:** .NET Core (actual), Java/Spring Boot (base de años), PHP/Laravel, Python/FastAPI
 - **Mensajería/servicios:** Kafka, Redis, API Gateway, Service Discovery
-- **Frontend:** Vue.js, Nuxt.js, Tailwind, TanStack · Go y SvelteKit (en aprendizaje)
-- **DevSecOps:** Kubernetes (K3s), Docker, Gitea, Nginx Proxy Manager, Rocky Linux, Vaultwarden
+- **Frontend:** Vue.js, Nuxt.js, Astro, Tailwind, TanStack
+- **DevSecOps:** Kubernetes (K3s), Docker, Gitea / Forgejo, Nginx Proxy Manager, Rocky Linux, Vaultwarden
 - **Cloud:** AWS (EC2, VPN, S3, Route 53, WAF, ECR)
-- **Datos:** PostgreSQL, MariaDB, MySQL, MongoDB
+- **Datos:** PostgreSQL, SQL Server, MariaDB, MySQL, MongoDB
 - **Observabilidad:** Prometheus, Grafana, Zipkin
 
 ## Formación
