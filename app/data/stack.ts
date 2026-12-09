@@ -34,7 +34,7 @@ export const STACK: StackLayer[] = [
     idx: 'L5',
     name: 'Cloud',
     verbKey: 'verbs.operate',
-    techs: ['AWS', 'EC2 · S3', 'Route 53', 'WAF', 'VPN híbrida']
+    techs: ['AWS', 'EC2 · S3', 'Route 53', 'WAF', 'Hybrid VPN']
   },
   {
     idx: '∞',

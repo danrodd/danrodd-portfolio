@@ -23,6 +23,9 @@
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     # Aísla el contexto de navegación (audit COOP de Best Practices).
     Cross-Origin-Opener-Policy = "same-origin"
+    # CSP: todo self-hosted. unsafe-inline lo exigen el payload de Nuxt y el
+    # script anti-flash de color-mode; ponytail: pasar a hashes si se necesita más.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
 # URLs limpias (rewrite 200): /cv, /now, /adrs sirven el archivo real sin extensión.
 # Así `curl danrodd.dev/cv` devuelve el CV y el enlace del colofón funciona.

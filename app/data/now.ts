@@ -12,7 +12,7 @@ export const NOW: NowItem[] = [
   },
   {
     labelKey: 'nowLabels.studying',
-    value: 'Ing. de Software · 5.º sem',
+    valueKey: 'nowValues.studying',
     metaKey: 'nowLabels.studyingMeta'
   },
   {
@@ -22,7 +22,7 @@ export const NOW: NowItem[] = [
   },
   {
     labelKey: 'nowLabels.improving',
-    value: 'Inglés',
+    valueKey: 'nowValues.improving',
     metaKey: 'nowLabels.improvingMeta'
   }
 ]

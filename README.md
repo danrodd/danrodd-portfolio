@@ -10,7 +10,6 @@ Bilingual (ES/EN) personal portfolio for Daniel Andrés Rodríguez — Software 
 | Styling | Tailwind CSS v4 (Vite plugin, no Nuxt module) |
 | i18n | `@nuxtjs/i18n` — `es` (default) / `en` with `prefix_except_default` |
 | Content | `@nuxt/content` v3 — ADRs and case studies as Markdown |
-| UI components | `shadcn-nuxt` |
 | Icons | `lucide-vue-next` |
 | Linter / formatter | Biome |
 | Git hooks | lefthook (`pre-commit` → Biome, `pre-push` → typecheck, `commit-msg` → Conventional Commits) |

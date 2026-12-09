@@ -25,7 +25,6 @@ export default defineNuxtConfig({
     'nuxt-og-image', // og:image generation — reads site.url for absolute URLs
     '@nuxtjs/sitemap', // sitemap.xml automático (con hreflang por i18n)
     '@nuxtjs/color-mode' // modo claro/oscuro sin flash en SSG (ADR del sitio)
-    // 'shadcn-nuxt'  // requiere `npx shadcn-vue@latest init` antes de activar
   ],
 
   // Modo de color: el módulo inyecta su script anti-flash en <head> antes del
@@ -54,7 +53,7 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true, // descubre rutas siguiendo enlaces desde las semillas
       routes: ['/', '/en'], // semillas de cada idioma
-      failOnError: false
+      failOnError: true
     }
   },
 
@@ -91,11 +90,6 @@ export default defineNuxtConfig({
       cookieKey: `${STORAGE_PREFIX}-lang`,
       redirectOn: 'root'
     }
-  },
-
-  // Prerender estático del home; las rutas server se agregan luego si hacen falta
-  routeRules: {
-    '/': { prerender: true }
   },
 
   // Config de sitio (nuxt-site-config, usada por nuxt-seo-utils para canonical/OG

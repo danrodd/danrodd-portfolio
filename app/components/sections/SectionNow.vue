@@ -6,11 +6,6 @@ import { NOW } from '~/data/now'
  * "panel de estado" deliberadamente dark). Valores placeholder en data/now.ts.
  */
 const { t } = useI18n()
-
-// Pod name constant — keep in sync with TheHud.vue pod label.
-// "live" / "served from pod" are intentionally English terminal-flavored labels
-// (language-neutral by design; not subject to i18n).
-const POD_NAME = 'portafolio-dev'
 </script>
 
 <template>
@@ -36,7 +31,7 @@ const POD_NAME = 'portafolio-dev'
             {{ t(item.labelKey) }}
           </span>
           <span class="mt-0.5 text-[1.02rem] font-medium tracking-tight text-[#f0f2ed]">
-            {{ item.value }}
+            {{ item.valueKey ? t(item.valueKey) : item.value }}
           </span>
           <span v-if="item.metaKey" class="font-mono text-[0.7rem] text-[#f0f2ed]/60">
             {{ t(item.metaKey) }}

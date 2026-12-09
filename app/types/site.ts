@@ -51,7 +51,9 @@ export interface NowItem {
   /** Clave i18n de la etiqueta (construyendo/operando/leyendo…). */
   labelKey: string
   /** Valor principal. */
-  value: string
+  value?: string
+  /** Clave i18n del valor, cuando el valor depende del idioma. */
+  valueKey?: string
   /** Clave i18n del meta/subtítulo (opcional). */
   metaKey?: string
 }

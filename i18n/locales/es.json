@@ -45,6 +45,7 @@
     }
   },
   "experience": {
+    "present": "Hoy",
     "tdh": {
       "role": "Desarrollador Fullstack · Programador",
       "desc": "Desarrollo y mantengo turnos.tdh.com.co (.NET Core + Vue.js); propongo soluciones integrales e impulso la mejora continua de los sistemas."
@@ -75,6 +76,10 @@
     "improving": "mejorando",
     "improvingMeta": "A2 · en formación hacia B1"
   },
+  "nowValues": {
+    "studying": "Ing. de Software · 5.º sem",
+    "improving": "Inglés"
+  },
   "error": {
     "notFound": "Página no encontrada",
     "notFoundText": "La ruta que buscas no existe o se movió a otra dirección.",
@@ -85,6 +90,7 @@
   },
   "a11y": {
     "downloadCv": "Descargar CV (PDF)",
+    "viewCv": "Ver CV",
     "navDiagram": "Diagrama de secciones del sitio",
     "navSections": "Secciones del sitio",
     "newTab": "(abre en pestaña nueva)",

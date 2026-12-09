@@ -6,7 +6,8 @@ import type { ExperienceEntry } from '~/types'
  */
 export const EXPERIENCE: ExperienceEntry[] = [
   {
-    period: '2026 — Hoy',
+    period: '2026',
+    current: true,
     roleKey: 'experience.tdh.role',
     company: 'Transportes del Huila',
     descKey: 'experience.tdh.desc',

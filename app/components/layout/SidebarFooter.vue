@@ -65,7 +65,7 @@ const whatsappUrl = computed(
           :href="CONTACT.cv"
           target="_blank"
           rel="noopener"
-          aria-label="Ver CV"
+          :aria-label="t('a11y.viewCv')"
           class="text-muted transition-colors hover:text-accent"
         >
           <FileText :size="20" />

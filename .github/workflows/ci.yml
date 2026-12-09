@@ -1,7 +1,7 @@
 name: CI
 
 # Quality gate: corre en cada push/PR. El deploy lo hace la plataforma de
-# hosting (Netlify / Cloudflare Pages) por su integración con git; aquí solo
+# hosting (Netlify) por su integración con git; aquí solo
 # verificamos que el código pasa lint, tipos y build antes de mezclar/desplegar.
 on:
   push:
@@ -35,3 +35,6 @@ jobs:
 
       - name: Build (SSG)
         run: pnpm generate
+
+      - name: Smoke test (static output)
+        run: pnpm test

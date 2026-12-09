@@ -45,6 +45,7 @@
     }
   },
   "experience": {
+    "present": "Present",
     "tdh": {
       "role": "Fullstack Developer",
       "desc": "I develop and maintain turnos.tdh.com.co (.NET Core + Vue.js); I propose end-to-end solutions and drive continuous improvement of the systems."
@@ -75,6 +76,10 @@
     "improving": "improving",
     "improvingMeta": "A2 · working toward B1"
   },
+  "nowValues": {
+    "studying": "Software Eng. · 5th sem",
+    "improving": "English"
+  },
   "error": {
     "notFound": "Page not found",
     "notFoundText": "The route you are looking for does not exist or has moved.",
@@ -85,6 +90,7 @@
   },
   "a11y": {
     "downloadCv": "Download CV (PDF)",
+    "viewCv": "View CV",
     "navDiagram": "Site sections diagram",
     "navSections": "Site sections",
     "newTab": "(opens in new tab)",

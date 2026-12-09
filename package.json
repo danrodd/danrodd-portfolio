@@ -1,5 +1,5 @@
 {
-  "name": "dannrodd-portfolio",
+  "name": "danrodd-portfolio",
   "version": "0.6.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,8 @@
     "lint": "biome lint",
     "format": "biome format --write",
     "check": "biome check --write",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "test": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@nuxt/content": "3.14.0",
@@ -28,7 +29,6 @@
     "nuxt-og-image": "^6.5.1",
     "nuxt-seo-utils": "8.1.11",
     "satori": "^0.26.0",
-    "shadcn-nuxt": "2.7.3",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {

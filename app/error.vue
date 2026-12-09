@@ -33,7 +33,7 @@ const goHome = () => clearError({ redirect: localePath('/') })
       />
 
       <div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
-        <span class="font-mono text-[0.78rem] font-medium text-[#e8eae5]">Daniel Andres Rodriguez</span>
+        <span class="font-mono text-[0.78rem] font-medium text-[#e8eae5]">Daniel Andrés Rodríguez</span>
         <span class="flex items-center gap-1.5 font-mono text-[0.7rem] font-semibold text-[#f87171]">
           <span class="h-1.5 w-1.5 rounded-full bg-[#f87171] shadow-[0_0_8px_#f87171]" />
           {{ code }}
