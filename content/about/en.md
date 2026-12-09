@@ -8,4 +8,4 @@ I started as a junior developer at LianBPO, and it was at **MetrixAL**, over nea
 
 I don't (yet) hold an architect title, but I think and work like one: I prioritize design, good practices and a systems view over the rushed fix. I use AI as an amplifier, keeping judgment and decisions on my side.
 
-I'm studying **Software Engineering** (5th semester) at Politécnico Grancolombiano and I'm a Technologist in Software Analysis and Development.
+I'm studying **Software Engineering** at Politécnico Grancolombiano and I'm a Technologist in Software Analysis and Development.

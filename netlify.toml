@@ -26,7 +26,7 @@
     # ponytail: pasar a hashes si se necesita más.
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
-# URLs limpias (rewrite 200): /cv, /now, /adrs sirven el archivo real sin extensión.
+# URLs limpias (rewrite 200): /cv y /now sirven el archivo real sin extensión.
 # Así `curl danrodd.dev/cv` devuelve el CV y el enlace del colofón funciona.
 [[redirects]]
   from = "/cv"
@@ -35,10 +35,6 @@
 [[redirects]]
   from = "/now"
   to = "/now.json"
-  status = 200
-[[redirects]]
-  from = "/adrs"
-  to = "/adrs.json"
   status = 200
 
 # Sitemap: URLs del build anterior (Nuxt) → índice actual de @astrojs/sitemap.

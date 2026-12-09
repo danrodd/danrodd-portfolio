@@ -9,7 +9,6 @@
     "about": "Sobre mí",
     "experience": "Trayectoria",
     "work": "Trabajo",
-    "decisions": "Decisiones",
     "stack": "Stack",
     "now": "Ahora"
   },
@@ -25,22 +24,16 @@
       "mark": "03 — trabajo seleccionado",
       "intro": "Una selección de sistemas que diseñé, construí u optimicé — la mayoría en MetrixAL, más mi trabajo actual en TDH."
     },
-    "decisions": {
-      "title": "Decisiones públicas",
-      "mark": "04 — decisiones públicas",
-      "intro": "Decisiones de arquitectura (ADRs) de este mismo sitio: contexto, alternativas y consecuencias. Lo que practico, lo documento.",
-      "comingSoon": "Próximamente"
-    },
     "stack": {
       "title": "Stack",
-      "mark": "05 — stack",
+      "mark": "04 — stack",
       "intro": "Lo que opero en producción, visto como capas — del request del usuario hasta el hierro.",
       "flow": "request"
     },
     "now": {
       "title": "Ahora",
-      "mark": "06 — ahora",
-      "intro": "Estado actual de lo que estoy operando, construyendo y estudiando.",
+      "mark": "05 — ahora",
+      "intro": "En qué estoy enfocado hoy: lo que diseño, cómo aplico la IA y lo que estudio.",
       "updated": "última actualización"
     }
   },
@@ -67,17 +60,19 @@
     "instrument": "instrumento · atraviesa todas las capas"
   },
   "nowLabels": {
-    "building": "Impulsando",
-    "buildingMeta": "en Transportes del Huila",
+    "designing": "diseñando",
+    "designingMeta": "sistemas que escalan, resisten y evolucionan",
+    "applying": "aplicando",
+    "applyingMeta": "agentes, specs y revisión adversarial",
     "studying": "estudiando",
     "studyingMeta": "Politécnico Grancolombiano",
-    "exploring": "explorando",
-    "exploringMeta": "nuevas herramientas para construir mejor",
     "improving": "mejorando",
     "improvingMeta": "A2 · en formación hacia B1"
   },
   "nowValues": {
-    "studying": "Ing. de Software · 5.º sem",
+    "designing": "Arquitectura limpia y hexagonal",
+    "applying": "IA con criterio",
+    "studying": "Ingeniería de Software",
     "improving": "Inglés"
   },
   "error": {

@@ -1,7 +1,7 @@
 # Migración Nuxt 4 → Astro 7 + Svelte 5
 
 Análisis rápido de la migración del portafolio (rama `feat/astro-svelte-migration`, diciembre 2026).
-La decisión está registrada en [ADR-006](../content/adrs/es/adr-006.md).
+La decisión se registró como ADR-006; la sección de ADRs se retiró del sitio en diciembre 2026.
 
 **Por qué:** el sitio es contenido estático, pero Nuxt enviaba un framework de aplicación completo
 al navegador. Astro entrega HTML y solo hidrata lo que es interactivo (islas).

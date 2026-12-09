@@ -1,10 +1,12 @@
 import type { APIRoute } from 'astro'
-import { NOW, NOW_PROFILE } from '../data/now'
+import { NOW_PROFILE } from '../data/now'
+import { t } from '../i18n'
 
 /** /now.json (también /now vía rewrite de Netlify): estado actual, machine-readable. */
 export const GET: APIRoute = () => {
   const { updated, role, company, location, studying, improving } = NOW_PROFILE
-  const value = (labelKey: string) => NOW.find((item) => item.labelKey === labelKey)?.value
+  const focus = (key: string) =>
+    `${t('es', `nowValues.${key}`)} — ${t('es', `nowLabels.${key}Meta`)}`
   return new Response(
     `${JSON.stringify(
       {
@@ -12,9 +14,9 @@ export const GET: APIRoute = () => {
         role,
         company,
         location,
-        building: value('nowLabels.building'),
+        designing: focus('designing'),
+        applying: focus('applying'),
         studying,
-        exploring: value('nowLabels.exploring'),
         improving
       },
       null,

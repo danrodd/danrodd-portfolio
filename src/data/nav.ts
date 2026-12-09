@@ -9,7 +9,6 @@ export const NAV_SECTIONS = [
   { id: 'about', num: '01' },
   { id: 'experience', num: '02' },
   { id: 'work', num: '03' },
-  { id: 'decisions', num: '04' },
-  { id: 'stack', num: '05' },
-  { id: 'now', num: '06' }
+  { id: 'stack', num: '04' },
+  { id: 'now', num: '05' }
 ] as const satisfies NavSection[]

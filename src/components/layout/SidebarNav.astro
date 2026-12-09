@@ -12,16 +12,15 @@ interface Props {
 }
 const { locale } = Astro.props
 
-// Geometría del diagrama (viewBox 280×320): raíz "DR" arriba y 6 nodos en 2
-// filas de 3. Posiciones fijas; el texto se sitúa 27px bajo cada nodo.
+// Geometría del diagrama (viewBox 280×320): raíz "DR" arriba y 5 nodos en 2
+// filas (3 + 2). Posiciones fijas; el texto se sitúa 27px bajo cada nodo.
 // El tipo garantiza que toda id de NAV_SECTIONS tenga una posición definida.
 const NODE_POS: Record<(typeof NAV_SECTIONS)[number]['id'], { cx: number; cy: number }> = {
   about: { cx: 50, cy: 128 },
   experience: { cx: 140, cy: 128 },
   work: { cx: 230, cy: 128 },
-  decisions: { cx: 50, cy: 228 },
-  stack: { cx: 140, cy: 228 },
-  now: { cx: 230, cy: 228 }
+  stack: { cx: 95, cy: 228 },
+  now: { cx: 185, cy: 228 }
 }
 
 // Nodos = secciones (id + número + etiqueta) con su posición en el diagrama.
@@ -31,15 +30,14 @@ const nodes = NAV_SECTIONS.map((s) => ({
   ...NODE_POS[s.id]
 }))
 
-// Aristas: raíz → fila 1 (curvas) y fila 1 → fila 2 (rectas).
+// Aristas: raíz → fila 1 y nodo central de fila 1 → fila 2 (curvas).
 const EDGES = [
   { target: 'about', d: 'M140,42 Q90,80 50,120' },
   { target: 'experience', d: 'M140,42 L140,120' },
   { target: 'work', d: 'M140,42 Q190,80 230,120' },
   // Empiezan en y=165 (debajo del texto del nodo de la fila 1) para no cruzarlo.
-  { target: 'decisions', d: 'M50,165 L50,220' },
-  { target: 'stack', d: 'M140,165 L140,220' },
-  { target: 'now', d: 'M230,165 L230,220' }
+  { target: 'stack', d: 'M140,165 Q110,190 95,220' },
+  { target: 'now', d: 'M140,165 Q170,190 185,220' }
 ]
 ---
 

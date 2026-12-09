@@ -42,6 +42,6 @@ una herramienta poderosa: ella ejecuta y el criterio dirige.
 
 ## Formación
 
-- **Ingeniería de Software** — Politécnico Grancolombiano · en curso (5.º semestre)
+- **Ingeniería de Software** — Politécnico Grancolombiano · en curso
 - **Tecnólogo en Análisis y Desarrollo de Software** · 2022 – 2024
 - **Técnico en Programación de Software** · 2020 – 2021

@@ -9,7 +9,6 @@
     "about": "About",
     "experience": "Experience",
     "work": "Work",
-    "decisions": "Decisions",
     "stack": "Stack",
     "now": "Now"
   },
@@ -25,22 +24,16 @@
       "mark": "03 — selected work",
       "intro": "A selection of systems I designed, built or optimized — most at MetrixAL, plus my current work at TDH."
     },
-    "decisions": {
-      "title": "Public decisions",
-      "mark": "04 — public decisions",
-      "intro": "Architecture decision records (ADRs) of this very site: context, alternatives and consequences. What I practice, I document.",
-      "comingSoon": "Coming soon"
-    },
     "stack": {
       "title": "Stack",
-      "mark": "05 — stack",
+      "mark": "04 — stack",
       "intro": "What I operate in production, seen as layers — from the user request down to the metal.",
       "flow": "request"
     },
     "now": {
       "title": "Now",
-      "mark": "06 — now",
-      "intro": "Current status of what I'm operating, building and studying.",
+      "mark": "05 — now",
+      "intro": "What I'm focused on today: what I design, how I apply AI and what I study.",
       "updated": "last updated"
     }
   },
@@ -67,17 +60,19 @@
     "instrument": "instrument · crosses every layer"
   },
   "nowLabels": {
-    "building": "building",
-    "buildingMeta": "at Transportes del Huila",
+    "designing": "designing",
+    "designingMeta": "systems built to scale, endure and evolve",
+    "applying": "applying",
+    "applyingMeta": "agents, specs and adversarial review",
     "studying": "studying",
     "studyingMeta": "Politécnico Grancolombiano",
-    "exploring": "exploring",
-    "exploringMeta": "new tools to build better",
     "improving": "improving",
     "improvingMeta": "A2 · working toward B1"
   },
   "nowValues": {
-    "studying": "Software Eng. · 5th sem",
+    "designing": "Clean & hexagonal architecture",
+    "applying": "AI led by judgment",
+    "studying": "Software Engineering",
     "improving": "English"
   },
   "error": {

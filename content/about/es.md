@@ -8,4 +8,4 @@ Empecé como desarrollador junior en LianBPO, y fue en **MetrixAL**, durante cas
 
 No tengo (aún) un cargo de arquitecto, pero pienso y trabajo como tal: priorizo el diseño, las buenas prácticas y la visión de sistema por encima de la solución apresurada. Uso la IA como amplificador, manteniendo el criterio y las decisiones de mi lado.
 
-Estudio **Ingeniería de Software** (5.º semestre) en el Politécnico Grancolombiano y soy Tecnólogo en Análisis y Desarrollo de Software.
+Estudio **Ingeniería de Software** en el Politécnico Grancolombiano y soy Tecnólogo en Análisis y Desarrollo de Software.

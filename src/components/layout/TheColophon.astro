@@ -12,7 +12,7 @@ const { locale } = Astro.props
 
 // Endpoint funcional y verificable: apunta directo a /cv.md (el archivo real),
 // así funciona en local, preview y producción sin depender del rewrite de Netlify.
-// Las rutas machine-readable /now.json y /adrs.json se descubren vía /llms.txt.
+// La ruta machine-readable /now.json se descubre vía /llms.txt.
 const endpoints = [{ cmd: `curl ${SITE_DOMAIN}/cv.md`, out: '→ markdown', href: '/cv.md' }]
 ---
 

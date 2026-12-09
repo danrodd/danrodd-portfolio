@@ -22,13 +22,13 @@ export const STACK: StackLayer[] = [
     idx: 'L3',
     name: 'Data',
     verbKey: 'verbs.model',
-    techs: ['PostgreSQL', 'MariaDB', 'MongoDB', 'MinIO']
+    techs: ['PostgreSQL', 'SQL Server', 'MariaDB', 'MongoDB', 'MinIO']
   },
   {
     idx: 'L4',
     name: 'Infra · DevSecOps',
     verbKey: 'verbs.govern',
-    techs: ['Kubernetes · K3s', 'Docker', 'Gitea', 'Rocky Linux']
+    techs: ['Kubernetes · K3s', 'Docker', 'Gitea / Forgejo', 'Rocky Linux']
   },
   {
     idx: 'L5',

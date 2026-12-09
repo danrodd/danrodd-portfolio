@@ -9,7 +9,7 @@ Bilingual (ES/EN) personal portfolio for Daniel Andrés Rodríguez — Software 
 | Framework | Astro (static output) + Svelte 5 island for the command palette |
 | Styling | Tailwind CSS v4 (Vite plugin) · fonts self-hosted via Fontsource |
 | i18n | Astro i18n routing — `es` (default, `/`) / `en` (`/en`); strings in `src/i18n/*.json` |
-| Content | Astro content collections (glob loader + Zod) — about, cases and ADRs as Markdown in `content/` |
+| Content | Astro content collections (glob loader + Zod) — about and cases as Markdown in `content/` |
 | SEO | Hand-written head in `src/layouts/BaseLayout.astro` · `@astrojs/sitemap` |
 | Icons | `@lucide/astro` + inline brand SVGs |
 | Linter / formatter | Biome |

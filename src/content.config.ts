@@ -37,17 +37,4 @@ const cases = defineCollection({
   })
 })
 
-// content/adrs/{es,en}/*.md → decisiones arquitectónicas (sección Decisiones)
-const adrs = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './content/adrs' }),
-  schema: z.object({
-    locale,
-    code: z.string(), // "ADR-001"
-    order: z.number().default(0),
-    title: z.string(),
-    status: z.enum(['accepted', 'proposed', 'draft', 'rejected', 'superseded']).default('draft'),
-    date: z.string() // "20XX · 00"
-  })
-})
-
-export const collections = { about, cases, adrs }
+export const collections = { about, cases }

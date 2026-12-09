@@ -14,7 +14,7 @@ export default defineConfig({
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en'],
-    // ES en "/", EN en "/en" (ADR-003)
+    // ES en "/", EN en "/en"
     routing: { prefixDefaultLocale: false }
   },
   integrations: [
