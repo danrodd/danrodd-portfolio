@@ -16,22 +16,22 @@
     "cv:pdf": "node scripts/cv-pdf.mjs"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.4.10",
-    "@astrojs/sitemap": "^3.7.7",
-    "@astrojs/svelte": "^9.1.6",
-    "@fontsource-variable/inter-tight": "^5.3.1",
-    "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@fontsource/instrument-serif": "^5.3.1",
-    "@lucide/astro": "^1.89.0",
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/svelte": "^9.1.7",
+    "@fontsource-variable/inter-tight": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "@lucide/astro": "^1.96.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.14",
-    "svelte": "^5.60.2",
+    "astro": "^7.5.3",
+    "svelte": "^5.63.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@biomejs/biome": "2.4.16",
-    "lefthook": "^2.1.9",
+    "@biomejs/biome": "2.6.12",
+    "lefthook": "^2.3.3",
     "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@11.5.0"
