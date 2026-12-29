@@ -11,7 +11,7 @@
     "lint": "biome lint",
     "format": "biome format --write",
     "check": "biome check --write",
-    "typecheck": "astro check",
+    "typecheck": "astro sync && tsc --noEmit --runExternalCode",
     "test": "node scripts/smoke.mjs",
     "cv:pdf": "node scripts/cv-pdf.mjs"
   },
@@ -29,10 +29,10 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@biomejs/biome": "2.6.12",
     "lefthook": "^2.3.3",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "packageManager": "pnpm@11.5.0"
 }
